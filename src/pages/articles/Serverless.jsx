@@ -5,7 +5,7 @@ export const meta = {
   slug: "serverless",
   date: "2026-10-15",
   description:
-    "Serverless is an abstract idea — no servers to babysit, just code that runs and a bill for what you use.",
+    "",
   tags: ["technical", "architecture"],
 };
 
