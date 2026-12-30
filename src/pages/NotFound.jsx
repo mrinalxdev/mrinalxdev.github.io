@@ -1,5 +1,5 @@
 import Layout from '../components/Layout.jsx';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 
 const STAGES = [
   { label: 'Research', state: 'done' },

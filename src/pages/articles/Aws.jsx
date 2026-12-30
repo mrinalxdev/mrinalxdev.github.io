@@ -1,5 +1,5 @@
 import { Figure, Note } from "../../components/article-ui.jsx";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 
 export const meta = {
   title: "A handbook on AWS cost optimizations",

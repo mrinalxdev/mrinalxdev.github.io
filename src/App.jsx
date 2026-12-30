@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect } from 'react';
-import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation } from 'react-router';
 
 // Code-split by route: home stays light, article pages load on demand.
 const Home = lazy(() => import('./pages/Home.jsx'));

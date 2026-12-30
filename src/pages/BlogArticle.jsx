@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, Navigate, useParams } from 'react-router-dom';
+import { Link, Navigate, useParams } from 'react-router';
 import Layout from '../components/Layout.jsx';
 import Sidenotes, { AlignedSidenotes } from '../components/Sidenotes.jsx';
 import { NoteProvider } from '../components/article-ui.jsx';
