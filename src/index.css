@@ -139,6 +139,35 @@ body {
   .prose-article figure { margin-top: 1.75rem; }
 }
 
+/* ---------- Blog index: keyword wires ---------- */
+/* Thin accent bezier from the active keyword to each matching post,
+   drawn in via dashoffset (pathLength=1); JS staggers the delay. */
+/* Durations must stay in sync with WIRE_DRAW_MS / DOT_DELAY_MS in
+   src/pages/Blog.jsx (easeInOutQuint: gentle at both the keyword and
+   the post, so the line grows and settles instead of snapping in). */
+.blog-wire {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1;
+  stroke-linecap: round;
+  opacity: 0.7;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: blog-wire-draw 1.15s cubic-bezier(0.83, 0, 0.17, 1) forwards;
+}
+.blog-wire-end {
+  fill: var(--color-accent);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blog-wire-pop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes blog-wire-draw { to { stroke-dashoffset: 0; } }
+@keyframes blog-wire-pop {
+  from { opacity: 0; transform: scale(0.3); }
+  to { opacity: 0.85; transform: scale(1); }
+}
+
 /* ---------- Print: just the article, on white ---------- */
 @media print {
   @page { margin: 2cm; }
@@ -185,4 +214,6 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
+  .blog-wire { stroke-dashoffset: 0; }
+  .blog-wire-end { opacity: 0.85; }
 }

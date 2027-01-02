@@ -14,13 +14,18 @@ const SOCIALS = [
  *   header — plain top bar (name left, Blog/socials right) that scrolls
  *            away with the page; nothing sticky in the chrome.
  *   left   — sticky section titles only, accent bar = current section.
+ *            Pass `leftRail` to replace them (e.g. /blog keywords).
  *   mid    — the text column.
+ *   overlay — optional absolutely-positioned layer over the whole grid
+ *            (e.g. the /blog keyword wires, which span left rail + main).
  *   right  — optional rail. With `alignRightRail` it is a tall relative
  *            column so sidenotes can be positioned beside the paragraph
  *            that references them (see BlogArticle); otherwise sticky.
  */
 export default function Layout({
   sections = [],
+  leftRail = null,
+  overlay = null,
   rightRail = null,
   alignRightRail = false,
   showProgress = false,
@@ -124,11 +129,11 @@ export default function Layout({
       </header>
 
       <div
-        className={`site-grid mx-auto grid w-full max-w-[88rem] grid-cols-1 justify-center gap-x-12 px-5 sm:px-8 xl:gap-x-16 2xl:max-w-[96rem] ${gridCols}`}
+        className={`site-grid relative mx-auto grid w-full max-w-[88rem] grid-cols-1 justify-center gap-x-12 px-5 sm:px-8 xl:gap-x-16 2xl:max-w-[96rem] ${gridCols}`}
       >
         {/* Left rail: section titles only. */}
         <aside className="site-left sticky top-0 hidden h-screen lg:block lg:pt-24">
-          {sections.length > 0 && (
+          {leftRail ?? (sections.length > 0 && (
             <nav aria-label="Sections">
               <ul className="space-y-0.5">
                 {sections.map((s) => {
@@ -153,7 +158,7 @@ export default function Layout({
                 })}
               </ul>
             </nav>
-          )}
+          ))}
         </aside>
 
         {/* Main column. Top padding here must match the aligned right rail. */}
@@ -168,6 +173,9 @@ export default function Layout({
               {rightRail}
             </aside>
           ))}
+
+        {/* Absolute layer over left rail + main (the /blog wires live here). */}
+        {overlay}
       </div>
     </div>
   );
